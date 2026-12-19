@@ -1,0 +1,6 @@
+{
+  "name": "Peta Konsep Hidup: Peluang (Matematika Kelas 12)",
+  "description": "Kanvas jejaring konsep interaktif Peluang SMA Kelas 12 (Kurikulum Merdeka) untuk eksplorasi dan diskusi kelas di papan interaktif digital.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

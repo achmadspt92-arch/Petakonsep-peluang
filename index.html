@@ -1,0 +1,3102 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Peta Konsep Hidup: Peluang (Matematika Kelas 12)</title>
+  <meta name="description" content="Kanvas jejaring konsep interaktif Peluang SMA Kelas 12 (Kurikulum Merdeka) untuk eksplorasi dan diskusi kelas di papan interaktif digital." />
+  <meta property="og:title" content="Peta Konsep Hidup: Peluang (Matematika Kelas 12)" />
+  <meta property="og:description" content="Kanvas jejaring konsep interaktif Peluang SMA Kelas 12 (Kurikulum Merdeka) untuk eksplorasi dan diskusi kelas di papan interaktif digital." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    /* =========================================================================
+       DESAIN SISTEM & VARIABEL WARNA (100% OFFLINE — TANPA CDN EKSTERNAL)
+       Tema Terang Kontras Tinggi untuk Papan Interaktif Digital (IFP / Proyektor)
+       ========================================================================= */
+    :root {
+      --bg-canvas: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #edf2f7;
+      --dot-color: #cbd5e1;
+
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --border-hairline: #dce3ec;
+      --border-strong: #bcc7d6;
+
+      /* Kategori 1: Biru — Pondasi & Pencacahan */
+      --cat-blue: #1d4ed8;
+      --cat-blue-bg: #eff6ff;
+      --cat-blue-border: #93c5fd;
+      --cat-blue-ink: #1e3a8a;
+
+      /* Kategori 2: Hijau — Peluang Dasar */
+      --cat-green: #047857;
+      --cat-green-bg: #ecfdf5;
+      --cat-green-border: #6ee7b7;
+      --cat-green-ink: #064e3b;
+
+      /* Kategori 3: Oranye — Hubungan Antar-Kejadian */
+      --cat-orange: #c2410c;
+      --cat-orange-bg: #fff7ed;
+      --cat-orange-border: #fdba74;
+      --cat-orange-ink: #7c2d12;
+
+      /* Kategori 4: Ungu — Peluang Lanjutan */
+      --cat-purple: #6d28d9;
+      --cat-purple-bg: #f5f3ff;
+      --cat-purple-border: #c4b5fd;
+      --cat-purple-ink: #4c1d95;
+
+      /* Peringatan Miskonsepsi */
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-ink: #78350f;
+      --warn-accent: #b45309;
+
+      /* Tipografi offline tajam */
+      --font-sans: "Plus Jakarta Sans", "Segoe UI", "Trebuchet MS", "Noto Sans", system-ui, -apple-system, sans-serif;
+      --font-math: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Georgia", "Times New Roman", serif;
+      --font-mono: "SFMono-Regular", "Consolas", "Liberation Mono", "Courier New", monospace;
+
+      --topbar-h: 64px;
+      --drawer-w: 456px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-node: 0 4px 14px -2px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-node-hover: 0 12px 28px -6px rgba(15, 23, 42, 0.14), 0 4px 8px -2px rgba(15, 23, 42, 0.06);
+      --shadow-float: 0 8px 24px -6px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       BILAH ATAS (SINGLE-ROW TOP BAR — NYAMAN DI SENTUH DI PAPAN INTERAKTIF)
+       ========================================================================= */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-h);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 0 20px;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .brand-meta {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Filter Jalur "Jejak Benang Merah" — Blok Warna Interaktif */
+    .path-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px;
+      background: transparent;
+      border-radius: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .path-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .path-btn {
+      --p-accent: #334155;
+      --p-bg: #f1f5f9;
+      --p-border: #cbd5e1;
+      --p-lip: #1e293b;
+      --p-ink: #1e293b;
+      --p-glow: rgba(51, 65, 85, 0.22);
+
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1.5px solid var(--p-border);
+      background: var(--p-bg);
+      color: var(--p-ink);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.08);
+      transition: transform 140ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out), box-shadow 140ms var(--ease-out);
+    }
+
+    .path-btn::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      background: var(--p-accent);
+      flex-shrink: 0;
+      transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .path-btn[data-path="pencacahan"] {
+      --p-accent: #2563eb;
+      --p-bg: #eff6ff;
+      --p-border: #93c5fd;
+      --p-lip: #1e40af;
+      --p-ink: #1e3a8a;
+      --p-glow: rgba(37, 99, 235, 0.28);
+    }
+
+    .path-btn[data-path="gabungan"] {
+      --p-accent: #ea580c;
+      --p-bg: #fff7ed;
+      --p-border: #fdba74;
+      --p-lip: #9a3412;
+      --p-ink: #7c2d12;
+      --p-glow: rgba(234, 88, 12, 0.28);
+    }
+
+    .path-btn[data-path="informasi"] {
+      --p-accent: #7c3aed;
+      --p-bg: #f5f3ff;
+      --p-border: #c4b5fd;
+      --p-lip: #5b21b6;
+      --p-ink: #4c1d95;
+      --p-glow: rgba(124, 58, 237, 0.28);
+    }
+
+    .path-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--p-accent);
+      box-shadow: 0 5px 0 var(--p-border), 0 8px 14px -6px var(--p-glow);
+    }
+
+    .path-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--p-lip);
+    }
+
+    .path-btn.active {
+      background: linear-gradient(180deg, var(--p-accent) 0%, var(--p-lip) 100%);
+      border-color: var(--p-lip);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #0f172a30, 0 8px 18px -6px var(--p-glow);
+    }
+
+    .path-btn.active::before {
+      background: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .path-btn.active:hover {
+      box-shadow: 0 5px 0 #0f172a30, 0 10px 20px -6px var(--p-glow);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 1.5px solid #3730a3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 16px 0 12px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #3b82f6 0%, #4338ca 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 #312e81, 0 8px 16px -6px rgba(67, 56, 202, 0.42);
+      transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out), filter 160ms var(--ease-out);
+    }
+
+    .btn-primary .plus-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 5px 0 #312e81, 0 12px 22px -6px rgba(67, 56, 202, 0.48);
+    }
+
+    .btn-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #312e81;
+    }
+
+    /* =========================================================================
+       PITA LANGKAH JALUR AKTIF ("JEJAK BENANG MERAH" STEPPER)
+       ========================================================================= */
+    .path-guide {
+      --g-accent: #1d4ed8;
+      --g-lip: #1e3a8a;
+      --g-bg: #eff6ff;
+      --g-border: #93c5fd;
+
+      position: fixed;
+      top: calc(var(--topbar-h) + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 40px);
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 2px solid var(--g-border);
+      border-radius: 14px;
+      box-shadow: 0 5px 0 var(--g-border), 0 14px 28px -10px rgba(15, 23, 42, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), border-color 200ms var(--ease-out);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .path-guide.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .path-guide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .path-guide-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--g-lip);
+      white-space: nowrap;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--g-bg);
+    }
+
+    .path-steps {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .step-btn {
+      appearance: none;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.06);
+      transition: transform 130ms var(--ease-out), background-color 150ms, color 150ms, border-color 150ms, box-shadow 130ms;
+    }
+
+    .step-btn:hover {
+      background: var(--g-bg);
+      border-color: var(--g-border);
+      color: var(--g-lip);
+      transform: translateY(-1px);
+    }
+
+    .step-btn.current {
+      background: linear-gradient(180deg, var(--g-accent) 0%, var(--g-lip) 100%);
+      border-color: var(--g-lip);
+      color: #ffffff;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.22);
+    }
+
+    .step-arrow {
+      color: var(--g-accent);
+      font-size: 13px;
+      font-weight: 800;
+      user-select: none;
+    }
+
+    .step-nav-btn {
+      appearance: none;
+      border: 1.5px solid var(--g-border);
+      background: var(--g-bg);
+      color: var(--g-lip);
+      font-size: 16px;
+      font-weight: 800;
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.08);
+      transition: transform 130ms, background-color 150ms, color 150ms;
+    }
+
+    .step-nav-btn:hover:not(:disabled) {
+      background: var(--g-accent);
+      border-color: var(--g-accent);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .step-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* =========================================================================
+       VIEWPORT KANVAS INTERAKTIF (PAN & ZOOM)
+       ========================================================================= */
+    .viewport {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(circle, var(--dot-color) 1.25px, transparent 1.25px);
+      background-size: 28px 28px;
+    }
+
+    .viewport.is-panning {
+      cursor: grabbing;
+    }
+
+    .world {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1760px;
+      height: 1020px;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    .world.smooth-camera {
+      transition: transform 420ms var(--ease-out);
+    }
+
+    /* Layer SVG untuk Garis Berarah & Label Relasi */
+    #edges-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1760px;
+      height: 1020px;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .edge-group {
+      transition: opacity 260ms var(--ease-out);
+      pointer-events: none;
+    }
+
+    .edge-hit {
+      fill: none;
+      stroke: transparent;
+      stroke-width: 18;
+      pointer-events: stroke;
+      cursor: pointer;
+    }
+
+    .edge-path {
+      fill: none;
+      stroke: #94a3b8;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      transition: stroke 220ms var(--ease-out), stroke-width 220ms var(--ease-out), opacity 220ms var(--ease-out);
+    }
+
+    .edge-flow {
+      fill: none;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-dasharray: 10 10;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .edge-group.is-highlighted .edge-path {
+      stroke-width: 3.6;
+    }
+
+    .edge-group.is-highlighted .edge-flow {
+      opacity: 0.95;
+      animation: flowDash 1.1s linear infinite;
+    }
+
+    .edge-group.is-dimmed {
+      opacity: 0.14;
+    }
+
+    @keyframes flowDash {
+      from { stroke-dashoffset: 40; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .edge-label-bg {
+      fill: #ffffff;
+      stroke: #dce3ec;
+      stroke-width: 1;
+      transition: stroke 200ms var(--ease-out), fill 200ms var(--ease-out);
+    }
+
+    .edge-group.is-highlighted .edge-label-bg {
+      stroke-width: 1.5;
+    }
+
+    .edge-label-text {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      fill: #475569;
+      text-anchor: middle;
+      dominant-baseline: central;
+      letter-spacing: 0.01em;
+    }
+
+    .edge-group.is-highlighted .edge-label-text {
+      fill: #0f172a;
+      font-weight: 700;
+    }
+
+    /* Layer HTML untuk Simpul Konsep */
+    #nodes-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1760px;
+      height: 1020px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .node-card {
+      position: absolute;
+      width: 274px;
+      min-height: 134px;
+      padding: 16px 18px 15px;
+      background: var(--node-card-bg);
+      border: 2px solid var(--node-border-strong);
+      border-radius: 18px;
+      box-shadow: 0 6px 0 var(--node-lip), 0 14px 26px -10px var(--node-shadow);
+      text-align: left;
+      cursor: pointer;
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      transition:
+        transform 180ms var(--ease-out),
+        opacity 240ms var(--ease-out),
+        box-shadow 180ms var(--ease-out),
+        border-color 180ms var(--ease-out),
+        filter 200ms var(--ease-out);
+    }
+
+    .node-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--node-accent);
+      box-shadow: 0 10px 0 var(--node-lip), 0 20px 32px -10px var(--node-shadow);
+    }
+
+    .node-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 var(--node-lip), 0 6px 14px -6px var(--node-shadow);
+    }
+
+    .node-card.is-selected {
+      transform: translateY(-5px) scale(1.03);
+      border-color: var(--node-accent);
+      box-shadow: 0 0 0 4px var(--node-ring), 0 9px 0 var(--node-lip-deep), 0 22px 36px -10px var(--node-shadow);
+      z-index: 6;
+    }
+
+    .node-card.is-path-active {
+      border-color: var(--node-accent);
+      box-shadow: 0 0 0 3px var(--node-ring), 0 6px 0 var(--node-lip), 0 14px 26px -10px var(--node-shadow);
+    }
+
+    .node-card.is-dimmed {
+      opacity: 0.22;
+      filter: grayscale(0.45);
+      box-shadow: 0 3px 0 rgba(148, 163, 184, 0.25);
+    }
+
+    .node-card.is-dimmed:hover {
+      opacity: 0.78;
+      filter: grayscale(0);
+    }
+
+    .node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .node-meta {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--node-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.2;
+    }
+
+    .node-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--node-badge-top) 0%, var(--node-accent) 100%);
+      padding: 4px 9px;
+      border-radius: 8px;
+      box-shadow: 0 2px 0 var(--node-lip-deep);
+      flex-shrink: 0;
+    }
+
+    .node-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .node-formula-preview {
+      font-family: var(--font-math);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--node-ink);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid var(--node-border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      line-height: 1.3;
+    }
+
+    .node-cat-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--node-accent);
+      flex-shrink: 0;
+    }
+
+    /* Palet Blok Warna-Warni Cerah & Kontras Tinggi untuk Siswa */
+    .cat-pencacahan {
+      --node-accent: #1d4ed8;
+      --node-badge-top: #3b82f6;
+      --node-bg-soft: #eff6ff;
+      --node-card-bg: linear-gradient(160deg, #ffffff 0%, #eff6ff 50%, #dbeafe 100%);
+      --node-border: #bfdbfe;
+      --node-border-strong: #60a5fa;
+      --node-lip: #60a5fa;
+      --node-lip-deep: #1e3a8a;
+      --node-ink: #1e3a8a;
+      --node-shadow: rgba(29, 78, 216, 0.24);
+      --node-ring: rgba(59, 130, 246, 0.28);
+    }
+
+    .cat-dasar {
+      --node-accent: #047857;
+      --node-badge-top: #10b981;
+      --node-bg-soft: #ecfdf5;
+      --node-card-bg: linear-gradient(160deg, #ffffff 0%, #ecfdf5 50%, #d1fae5 100%);
+      --node-border: #a7f3d0;
+      --node-border-strong: #34d399;
+      --node-lip: #34d399;
+      --node-lip-deep: #064e3b;
+      --node-ink: #064e3b;
+      --node-shadow: rgba(4, 120, 87, 0.24);
+      --node-ring: rgba(16, 185, 129, 0.28);
+    }
+
+    .cat-hubungan {
+      --node-accent: #c2410c;
+      --node-badge-top: #f97316;
+      --node-bg-soft: #fff7ed;
+      --node-card-bg: linear-gradient(160deg, #ffffff 0%, #fff7ed 50%, #ffedd5 100%);
+      --node-border: #fed7aa;
+      --node-border-strong: #fb923c;
+      --node-lip: #fb923c;
+      --node-lip-deep: #7c2d12;
+      --node-ink: #7c2d12;
+      --node-shadow: rgba(194, 65, 12, 0.24);
+      --node-ring: rgba(249, 115, 22, 0.28);
+    }
+
+    .cat-lanjutan {
+      --node-accent: #6d28d9;
+      --node-badge-top: #8b5cf6;
+      --node-bg-soft: #f5f3ff;
+      --node-card-bg: linear-gradient(160deg, #ffffff 0%, #f5f3ff 50%, #ede9fe 100%);
+      --node-border: #ddd6fe;
+      --node-border-strong: #a78bfa;
+      --node-lip: #a78bfa;
+      --node-lip-deep: #4c1d95;
+      --node-ink: #4c1d95;
+      --node-shadow: rgba(109, 40, 217, 0.24);
+      --node-ring: rgba(139, 92, 246, 0.28);
+    }
+
+    /* Layer Sticky Notes ("Catatan Kelas Tersemat") */
+    #notes-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1760px;
+      height: 1020px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .sticky-note {
+      position: absolute;
+      width: 244px;
+      min-height: 156px;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.08);
+      border: 1.5px solid var(--note-border);
+      background: var(--note-bg);
+      display: flex;
+      flex-direction: column;
+      pointer-events: auto;
+      user-select: none;
+      transition: box-shadow 160ms var(--ease-out);
+    }
+
+    .sticky-note.is-dragging {
+      box-shadow: 0 18px 36px -8px rgba(15, 23, 42, 0.28);
+      z-index: 25;
+      cursor: grabbing;
+    }
+
+    .sticky-yellow { --note-bg: #fef9c3; --note-head: #fef08a; --note-border: #eab308; --note-ink: #422006; }
+    .sticky-mint   { --note-bg: #dcfce7; --note-head: #bbf7d0; --note-border: #22c55e; --note-ink: #052e16; }
+    .sticky-sky    { --note-bg: #e0f2fe; --note-head: #bae6fd; --note-border: #0ea5e9; --note-ink: #0c4a6e; }
+    .sticky-peach  { --note-bg: #ffedd5; --note-head: #fed7aa; --note-border: #f97316; --note-ink: #431407; }
+
+    .note-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--note-head);
+      border-radius: 8.5px 8.5px 0 0;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .sticky-note.is-dragging .note-header {
+      cursor: grabbing;
+    }
+
+    .note-header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--note-ink);
+    }
+
+    .note-colors {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .note-color-dot {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(15, 23, 42, 0.22);
+      cursor: pointer;
+      padding: 0;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.14);
+      transition: transform 130ms var(--ease-out), border-color 130ms;
+    }
+
+    .note-color-dot:hover {
+      transform: scale(1.18);
+      border-color: rgba(15, 23, 42, 0.55);
+    }
+
+    .note-color-dot[data-c="yellow"] { background: #fde047; }
+    .note-color-dot[data-c="mint"]   { background: #86efac; }
+    .note-color-dot[data-c="sky"]    { background: #7dd3fc; }
+    .note-color-dot[data-c="peach"]  { background: #fdba74; }
+
+    .note-delete {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--note-ink);
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.72;
+      transition: opacity 140ms, background-color 140ms;
+    }
+
+    .note-delete:hover {
+      opacity: 1;
+      background: rgba(15, 23, 42, 0.1);
+    }
+
+    .note-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px 8px;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 92px;
+      border: none;
+      background: transparent;
+      resize: none;
+      color: var(--note-ink);
+      font-size: 14px;
+      line-height: 1.48;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .note-textarea::placeholder {
+      color: var(--note-ink);
+      opacity: 0.48;
+    }
+
+    .note-foot {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--note-ink);
+      opacity: 0.65;
+    }
+
+    /* =========================================================================
+       KONTROL MENGAMBANG BAWAH (ZOOM & LEGENDA KATEGORI)
+       ========================================================================= */
+    .floating-controls {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 32;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #e2e8f0, 0 12px 24px -8px rgba(15, 23, 42, 0.14);
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--ink-primary);
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 2px 0 #cbd5e1;
+      transition: transform 130ms var(--ease-out), background-color 150ms, border-color 150ms, color 150ms, box-shadow 130ms;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover {
+      background: #eff6ff;
+      border-color: #60a5fa;
+      color: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 0 #93c5fd;
+    }
+
+    .ctrl-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #93c5fd;
+    }
+
+    .ctrl-btn.reset-btn {
+      font-size: 13px;
+      font-weight: 700;
+      background: #eef2ff;
+      border-color: #a5b4fc;
+      color: #3730a3;
+      padding: 0 14px;
+      box-shadow: 0 2px 0 #818cf8;
+    }
+
+    .ctrl-btn.reset-btn:hover {
+      background: #4f46e5;
+      border-color: #3730a3;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #312e81;
+    }
+
+    .zoom-readout {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      min-width: 52px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .floating-legend {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 32;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 7px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #e2e8f0, 0 12px 24px -8px rgba(15, 23, 42, 0.14);
+      transition: right 280ms var(--ease-out);
+    }
+
+    body.drawer-open .floating-legend {
+      right: calc(var(--drawer-w) + 20px);
+    }
+
+    .legend-item {
+      --l-accent: #1d4ed8;
+      --l-top: #3b82f6;
+      --l-bg: #eff6ff;
+      --l-border: #93c5fd;
+      --l-lip: #1e3a8a;
+
+      appearance: none;
+      border: 1.5px solid var(--l-border);
+      background: var(--l-bg);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      min-height: 38px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--l-lip);
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 var(--l-border);
+      transition: transform 130ms var(--ease-out), background-color 150ms, border-color 150ms, color 150ms, box-shadow 130ms;
+    }
+
+    .legend-item[data-cat="pencacahan"] {
+      --l-accent: #1d4ed8; --l-top: #3b82f6; --l-bg: #eff6ff; --l-border: #93c5fd; --l-lip: #1e3a8a;
+    }
+    .legend-item[data-cat="dasar"] {
+      --l-accent: #047857; --l-top: #10b981; --l-bg: #ecfdf5; --l-border: #6ee7b7; --l-lip: #064e3b;
+    }
+    .legend-item[data-cat="hubungan"] {
+      --l-accent: #c2410c; --l-top: #f97316; --l-bg: #fff7ed; --l-border: #fdba74; --l-lip: #7c2d12;
+    }
+    .legend-item[data-cat="lanjutan"] {
+      --l-accent: #6d28d9; --l-top: #8b5cf6; --l-bg: #f5f3ff; --l-border: #c4b5fd; --l-lip: #4c1d95;
+    }
+
+    .legend-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--l-accent);
+      box-shadow: 0 4px 0 var(--l-border);
+    }
+
+    .legend-item:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--l-lip);
+    }
+
+    .legend-item.active {
+      background: linear-gradient(180deg, var(--l-top) 0%, var(--l-accent) 100%);
+      border-color: var(--l-lip);
+      color: #ffffff;
+      box-shadow: 0 3px 0 var(--l-lip);
+    }
+
+    .legend-item.active .legend-swatch {
+      background: #ffffff !important;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      transition: background-color 150ms;
+    }
+
+    /* =========================================================================
+       PANEL SAMPING DETAIL KONSEP (SIDE DRAWER)
+       ========================================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      top: var(--topbar-h);
+      background: rgba(15, 23, 42, 0.16);
+      z-index: 34;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (min-width: 1024px) {
+      /* Di layar besar/papan interaktif, kanvas tetap interaktif tanpa tertutup gelap */
+      .drawer-backdrop {
+        display: none;
+      }
+    }
+
+    .drawer {
+      position: fixed;
+      top: var(--topbar-h);
+      right: 0;
+      bottom: 0;
+      width: min(var(--drawer-w), 100vw);
+      z-index: 36;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-hairline);
+      box-shadow: -12px 0 36px -12px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 280ms var(--ease-out);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 24px 18px;
+      background: var(--d-bg, var(--bg-surface));
+      border-bottom: 2px solid var(--d-border, var(--border-hairline));
+      flex-shrink: 0;
+    }
+
+    .drawer-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--d-accent, var(--ink-muted));
+    }
+
+    .drawer-kicker-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--d-accent, var(--ink-muted));
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      text-wrap: balance;
+    }
+
+    .drawer-close {
+      appearance: none;
+      border: 1.5px solid var(--d-border, var(--border-hairline));
+      background: var(--bg-surface);
+      color: var(--d-accent, var(--ink-secondary));
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 var(--d-border, var(--border-hairline));
+      transition: transform 130ms var(--ease-out), background-color 150ms, color 150ms, border-color 150ms;
+    }
+
+    .drawer-close:hover {
+      background: var(--d-accent, var(--bg-subtle));
+      border-color: var(--d-accent, var(--border-strong));
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .drawer-close:active {
+      transform: translateY(1px);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .d-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .d-label {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .d-prose {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+    }
+
+    .formula-box {
+      padding: 16px 18px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      font-family: var(--font-math);
+      font-size: 19px;
+      line-height: 1.7;
+      color: var(--ink-primary);
+      overflow-x: auto;
+    }
+
+    .formula-note {
+      margin-top: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* Format pecahan matematika murni CSS */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+
+    .frac .num {
+      padding: 0 5px 2px;
+      border-bottom: 1.5px solid currentColor;
+    }
+
+    .frac .den {
+      padding: 2px 5px 0;
+    }
+
+    .misconception-box {
+      padding: 15px 16px;
+      background: var(--warn-bg);
+      border: 1px solid #fcd34d;
+      border-radius: var(--radius-md);
+    }
+
+    .misconception-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--warn-accent);
+      margin-bottom: 6px;
+    }
+
+    .misconception-box p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--warn-ink);
+    }
+
+    .bridges-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bridges-subtitle {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+    }
+
+    .bridge-btn {
+      --b-accent: #1d4ed8;
+      --b-bg: #eff6ff;
+      --b-border: #bfdbfe;
+      --b-ink: #1e3a8a;
+
+      appearance: none;
+      width: 100%;
+      border: 1.5px solid var(--b-border);
+      background: var(--b-bg);
+      padding: 12px 14px;
+      min-height: 54px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      box-shadow: 0 3px 0 var(--b-border);
+      transition: transform 140ms var(--ease-out), border-color 150ms, box-shadow 140ms;
+    }
+
+    .bridge-btn:hover {
+      border-color: var(--b-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 var(--b-border);
+    }
+
+    .bridge-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--b-accent);
+    }
+
+    .bridge-btn.cat-pencacahan { --b-accent: #1d4ed8; --b-bg: #eff6ff; --b-border: #93c5fd; --b-ink: #1e3a8a; }
+    .bridge-btn.cat-dasar      { --b-accent: #047857; --b-bg: #ecfdf5; --b-border: #6ee7b7; --b-ink: #064e3b; }
+    .bridge-btn.cat-hubungan   { --b-accent: #c2410c; --b-bg: #fff7ed; --b-border: #fdba74; --b-ink: #7c2d12; }
+    .bridge-btn.cat-lanjutan   { --b-accent: #6d28d9; --b-bg: #f5f3ff; --b-border: #c4b5fd; --b-ink: #4c1d95; }
+
+    .bridge-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .bridge-rel {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--b-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bridge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--b-accent);
+      flex-shrink: 0;
+    }
+
+    .bridge-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .bridge-arrow {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--b-accent);
+      flex-shrink: 0;
+    }
+
+    .drawer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 24px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      flex-shrink: 0;
+    }
+
+    .footer-nav-btn {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: transform 130ms var(--ease-out), background-color 150ms, border-color 150ms, box-shadow 130ms;
+    }
+
+    .footer-nav-btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 #94a3b8;
+    }
+
+    .footer-nav-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #94a3b8;
+    }
+
+    #drawer-next:not(:disabled) {
+      background: linear-gradient(180deg, var(--d-badge-top, #3b82f6) 0%, var(--d-accent, #1d4ed8) 100%);
+      border-color: var(--d-lip, #1e3a8a);
+      color: #ffffff;
+      box-shadow: 0 3px 0 var(--d-lip, #1e3a8a);
+    }
+
+    #drawer-next:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: 0 4px 0 var(--d-lip, #1e3a8a);
+    }
+
+    .footer-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* =========================================================================
+       TOAST PEMBERITAHUAN RINGAN (UNDO HAPUS CATATAN / STATUS)
+       ========================================================================= */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      background: var(--ink-primary);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+      border-radius: 10px;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast button {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .toast button:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Responsif Layar Kecil / Tablet */
+    @media (max-width: 1180px) {
+      .brand-meta {
+        display: none;
+      }
+      .topbar {
+        gap: 12px;
+        padding: 0 14px;
+      }
+      .path-btn {
+        padding: 8px 11px;
+        font-size: 12.5px;
+      }
+      .brand-title {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      :root {
+        --topbar-h: 106px;
+      }
+      .topbar {
+        flex-wrap: wrap;
+        align-content: center;
+        padding: 8px 12px;
+        gap: 8px;
+      }
+      .brand {
+        flex: 1;
+      }
+      .path-bar {
+        order: 3;
+        width: 100%;
+      }
+      .floating-legend {
+        display: none;
+      }
+      .floating-controls {
+        left: 12px;
+        bottom: 12px;
+      }
+      .btn-primary {
+        padding: 0 12px;
+        font-size: 13px;
+        min-height: 38px;
+      }
+      .path-guide {
+        top: calc(var(--topbar-h) + 8px);
+        max-width: calc(100vw - 24px);
+      }
+      body.drawer-open .floating-legend {
+        right: 12px;
+      }
+    }
+
+    /* Aksesibilitas Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .edge-group.is-highlighted .edge-flow {
+        animation: none;
+        stroke-dasharray: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. BILAH NAVIGASI ATAS
+       ========================================================================= -->
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <h1 class="brand-title">Peta Konsep Hidup: Peluang</h1>
+      <span class="brand-meta">· Matematika Kelas 12</span>
+    </div>
+
+    <nav class="path-bar" aria-label="Jejak Benang Merah">
+      <button type="button" class="path-btn active" data-path="all">Semua Konsep</button>
+      <button type="button" class="path-btn" data-path="pencacahan">Pencacahan ke Peluang</button>
+      <button type="button" class="path-btn" data-path="gabungan">Logika Gabungan</button>
+      <button type="button" class="path-btn" data-path="informasi">Informasi Baru</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn-primary" id="btn-add-note" title="Tambahkan catatan diskusi kelas pada kanvas">
+        <span class="plus-badge" aria-hidden="true">+</span>
+        <span>Tambah Catatan Kelas</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Pita Panduan Langkah saat Mode "Jejak Benang Merah" Aktif -->
+  <div class="path-guide" id="path-guide" role="region" aria-label="Urutan Jejak Benang Merah">
+    <span class="path-guide-label" id="path-guide-label">Jalur Aktif</span>
+    <button type="button" class="step-nav-btn" id="guide-prev" aria-label="Langkah sebelumnya">‹</button>
+    <div class="path-steps" id="path-steps"></div>
+    <button type="button" class="step-nav-btn" id="guide-next" aria-label="Langkah berikutnya">›</button>
+  </div>
+
+  <!-- =========================================================================
+       2. KANVAS JEJARING KONSEP INTERAKTIF (PAN & ZOOM)
+       ========================================================================= -->
+  <main class="viewport" id="viewport" aria-label="Kanvas peta konsep Peluang">
+    <div class="world" id="world">
+      <!-- Garis Penghubung Berarah (SVG) -->
+      <svg id="edges-layer" width="1760" height="1020" viewBox="0 0 1760 1020" aria-hidden="true">
+        <defs>
+          <marker id="arrow-default" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8"></path>
+          </marker>
+          <marker id="arrow-pencacahan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1d4ed8"></path>
+          </marker>
+          <marker id="arrow-dasar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#047857"></path>
+          </marker>
+          <marker id="arrow-hubungan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#c2410c"></path>
+          </marker>
+          <marker id="arrow-lanjutan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6d28d9"></path>
+          </marker>
+          <marker id="arrow-active" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0f172a"></path>
+          </marker>
+        </defs>
+      </svg>
+
+      <!-- 12 Simpul Konsep -->
+      <div id="nodes-layer"></div>
+
+      <!-- Catatan Kelas Tersemat (Sticky Notes) -->
+      <div id="notes-layer"></div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       3. KONTROL ZOOM & LEGENDA KATEGORI
+       ========================================================================= -->
+  <div class="floating-controls" role="toolbar" aria-label="Kontrol tampilan kanvas">
+    <button type="button" class="ctrl-btn" id="btn-zoom-out" title="Perkecil ( - )" aria-label="Perkecil tampilan">−</button>
+    <span class="zoom-readout" id="zoom-readout" aria-live="polite">100%</span>
+    <button type="button" class="ctrl-btn" id="btn-zoom-in" title="Perbesar ( + )" aria-label="Perbesar tampilan">+</button>
+    <button type="button" class="ctrl-btn reset-btn" id="btn-reset-view" title="Sesuaikan seluruh peta konsep ke layar ( 0 )">Reset View</button>
+  </div>
+
+  <div class="floating-legend" id="legend-bar" aria-label="Filter kategori konsep"></div>
+
+  <!-- =========================================================================
+       4. PANEL SAMPING DETAIL KONSEP (SIDE DRAWER)
+       ========================================================================= -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="false" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-kicker" id="drawer-kicker">
+          <span class="drawer-kicker-swatch" id="drawer-swatch"></span>
+          <span id="drawer-kicker-text">Kategori</span>
+        </div>
+        <h2 class="drawer-title" id="drawer-title">Judul Konsep</h2>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Tutup panel detail">×</button>
+    </div>
+
+    <div class="drawer-body" id="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <button type="button" class="footer-nav-btn" id="drawer-prev">‹ Sebelumnya</button>
+      <span id="drawer-counter" style="font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-muted);">1 / 12</span>
+      <button type="button" class="footer-nav-btn" id="drawer-next">Berikutnya ›</button>
+    </div>
+  </aside>
+
+  <!-- Toast Undo -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <button type="button" id="toast-action" hidden></button>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =======================================================================
+         BAGIAN DATA — MUDAH DIEDIT & DITAMBAH OLEH GURU
+         -----------------------------------------------------------------------
+         Petunjuk menambah konsep baru:
+         1. Salin salah satu objek di dalam array `NODES`.
+         2. Beri `id` angka unik baru (misalnya 13), isi posisi `x` dan `y`
+            di kanvas (rentang disarankan: x = 60..1460, y = 80..860).
+         3. Pilih `category`: "pencacahan" | "dasar" | "hubungan" | "lanjutan".
+         4. Tambahkan hubungan garis pada array `EDGES` dengan `from`, `to`,
+            dan `label` relasi singkat.
+         ======================================================================= */
+
+      /**
+       * Definisi 4 kategori warna konsep.
+       * Jangan ubah kunci (pencacahan/dasar/hubungan/lanjutan) kecuali ikut
+       * memperbarui kelas CSS `.cat-...`.
+       */
+      const CATEGORIES = {
+        pencacahan: {
+          label: "Pondasi & Pencacahan",
+          color: "#1d4ed8",
+          marker: "arrow-pencacahan"
+        },
+        dasar: {
+          label: "Peluang Dasar",
+          color: "#047857",
+          marker: "arrow-dasar"
+        },
+        hubungan: {
+          label: "Hubungan Antar-Kejadian",
+          color: "#c2410c",
+          marker: "arrow-hubungan"
+        },
+        lanjutan: {
+          label: "Peluang Lanjutan",
+          color: "#6d28d9",
+          marker: "arrow-lanjutan"
+        }
+      };
+
+      /**
+       * Definisi jalur terpandu "Jejak Benang Merah".
+       * Urutan angka di `sequence` merujuk ke properti `id` pada `NODES`.
+       */
+      const GUIDED_PATHS = {
+        all: {
+          name: "Semua Konsep",
+          color: "#0f172a",
+          sequence: []
+        },
+        pencacahan: {
+          name: "Jalur Pencacahan ke Peluang",
+          color: "#1d4ed8",
+          sequence: [1, 2, 3, 4, 5, 6]
+        },
+        gabungan: {
+          name: "Jalur Logika Gabungan",
+          color: "#c2410c",
+          sequence: [5, 6, 7, 8, 9]
+        },
+        informasi: {
+          name: "Jalur Informasi Baru",
+          color: "#6d28d9",
+          sequence: [5, 9, 10, 12]
+        }
+      };
+
+      /**
+       * DAFTAR 12 SIMPUL KONSEP PELUANG (MATEMATIKA SMA KELAS 12 - KURIKULUM MERDEKA)
+       * Struktur tiap simpul:
+       * - id             : nomor unik simpul
+       * - title          : judul utama yang tampil di kartu dan panel detail
+       * - shortTitle     : judul ringkas untuk tombol langkah "Jejak Benang Merah"
+       * - category       : "pencacahan" | "dasar" | "hubungan" | "lanjutan"
+       * - x, y           : koordinat sudut kiri-atas kartu di kanvas dunia (px)
+       * - formulaPreview : ringkasan rumus 1 baris di bagian bawah kartu
+       * - intuition      : 1-2 kalimat intuisi sederhana (bukan hafalan kaku)
+       * - formulaHtml    : rumus lengkap berformat HTML/Unicode yang rapi
+       * - formulaNote    : penjelasan singkat arti simbol rumus
+       * - analogy        : 1 contoh kontekstual keseharian siswa SMA
+       * - misconception  : 1 jebakan berpikir yang paling sering terjadi
+       */
+      const NODES = [
+        {
+          id: 1,
+          title: "Kaidah Pencacahan (Aturan Penjumlahan & Perkalian)",
+          shortTitle: "Kaidah Pencacahan",
+          category: "pencacahan",
+          x: 70,
+          y: 110,
+          formulaPreview: "Atau: k₁ + k₂   ·   Dan: k₁ × k₂",
+          intuition:
+            "Ini adalah seni menghitung banyak kemungkinan tanpa harus mendaftar semuanya satu per satu. Gunakan penjumlahan ketika kamu memilih salah satu alternatif ('atau'), dan perkalian ketika kamu melewati beberapa tahap berurutan ('dan').",
+          formulaHtml:
+            "<div><strong>Aturan Penjumlahan (pilihan saling lepas):</strong><br/>Total = <em>k</em><sub>1</sub> + <em>k</em><sub>2</sub> + … + <em>k</em><sub><em>m</em></sub></div>" +
+            "<div style='margin-top:8px'><strong>Aturan Perkalian (tahapan berurutan):</strong><br/>Total = <em>k</em><sub>1</sub> × <em>k</em><sub>2</sub> × … × <em>k</em><sub><em>m</em></sub></div>",
+          formulaNote: "k₁, k₂, …, kₘ adalah banyaknya pilihan/cara pada masing-masing opsi atau tahap.",
+          analogy:
+            "Saat memesan paket makan di kantin, jika ada 3 menu nasi DAN 4 jenis minuman, maka ada 3 × 4 = 12 kombinasi paket. Namun jika kamu hanya punya uang untuk satu barang (3 roti ATAU 4 gorengan), maka pilihannya ada 3 + 4 = 7.",
+          misconception:
+            "Mengalikan dua pilihan yang sebenarnya tidak dilakukan bersamaan. Ingat kata kunci konteksnya: bukan sekadar menghafal kata 'dan/atau', tetapi apakah kedua pilihan itu terjadi berurutan sebagai satu rangkaian."
+        },
+        {
+          id: 2,
+          title: "Faktorial (n!)",
+          shortTitle: "Faktorial (n!)",
+          category: "pencacahan",
+          x: 470,
+          y: 110,
+          formulaPreview: "n! = n × (n−1) × … × 2 × 1",
+          intuition:
+            "Faktorial adalah singkatan cerdas untuk perkalian bilangan asli menurun sampai 1. Angka n! menjawab satu pertanyaan inti: berapa banyak cara menyusun n benda berbeda dalam satu barisan tanpa ada posisi yang kosong?",
+          formulaHtml:
+            "<em>n</em>! = <em>n</em> × (<em>n</em> − 1) × (<em>n</em> − 2) × … × 2 × 1" +
+            "<div style='margin-top:6px'>Nilai khusus: &nbsp; 1! = 1 &nbsp;·&nbsp; <strong>0! = 1</strong></div>",
+          formulaNote: "Untuk bilangan bulat tak negatif n. Notasi faktorial memadatkan aturan perkalian yang berulang-ulang.",
+          analogy:
+            "Jika 4 siswa ingin berfoto berjajar di depan kelas, kursi paling kiri bisa diisi 4 orang, kursi kedua tersisa 3 orang, lalu 2, lalu 1 orang. Total formasi foto mereka adalah 4! = 4 × 3 × 2 × 1 = 24 susunan.",
+          misconception:
+            "Mengira 0! = 0 atau mengira (3 + 2)! = 3! + 2!. Faktanya, 0! = 1 (hanya ada 1 cara menyusun nol objek, yaitu tidak menyusun apa pun) dan tanda faktorial tidak bersifat distributif terhadap penjumlahan."
+        },
+        {
+          id: 3,
+          title: "Permutasi (Urutan Diperhatikan)",
+          shortTitle: "Permutasi",
+          category: "pencacahan",
+          x: 870,
+          y: 78,
+          formulaPreview: "P(n, r) = n! / (n − r)!",
+          intuition:
+            "Permutasi dipakai ketika siapa menempati posisi apa benar-benar membuat hasil berbeda. Kita memilih r objek dari n objek yang tersedia, lalu kita menghargai setiap pertukaran urutan sebagai susunan baru.",
+          formulaHtml:
+            "<em>P</em>(<em>n</em>, <em>r</em>) = <span class='frac'><span class='num'><em>n</em>!</span><span class='den'>(<em>n</em> − <em>r</em>)!</span></span>" +
+            "<div style='margin-top:8px; font-size:0.9em'>Siklis (melingkar): (<em>n</em> − 1)! &nbsp;·&nbsp; Unsur sama: <span class='frac'><span class='num'><em>n</em>!</span><span class='den'><em>n</em><sub>1</sub>! · <em>n</em><sub>2</sub>! …</span></span></div>",
+          formulaNote: "n = total objek berbeda, r = banyak objek yang dipilih dan disusun berurutan (0 ≤ r ≤ n).",
+          analogy:
+            "Memilih Ketua, Sekretaris, dan Bendahara OSIS dari 10 kandidat. Pasangan (Andi = Ketua, Budi = Sekretaris) jelas berbeda dengan (Budi = Ketua, Andi = Sekretaris), jadi kita memakai permutasi P(10, 3).",
+          misconception:
+            "Mengira semua soal 'memilih beberapa orang dari sekelompok orang' adalah kombinasi. Uji cepat: tukar posisi dua orang terpilih—jika maknanya berubah (jabatan, kode PIN, juara 1-2-3), maka itu permutasi."
+        },
+        {
+          id: 4,
+          title: "Kombinasi (Urutan Diabaikan)",
+          shortTitle: "Kombinasi",
+          category: "pencacahan",
+          x: 1270,
+          y: 140,
+          formulaPreview: "C(n, r) = n! / [r!(n − r)!]",
+          intuition:
+            "Kombinasi lahir ketika kita membuang pengaruh urutan dari permutasi. Karena r objek yang sama bisa disusun dalam r! urutan berbeda yang sebenarnya membentuk grup yang identik, kita cukup membagi permutasi dengan r!.",
+          formulaHtml:
+            "<em>C</em>(<em>n</em>, <em>r</em>) = <span class='frac'><span class='num'><em>n</em>!</span><span class='den'><em>r</em>! · (<em>n</em> − <em>r</em>)!</span></span> = <span class='frac'><span class='num'><em>P</em>(<em>n</em>, <em>r</em>)</span><span class='den'><em>r</em>!</span></span>",
+          formulaNote: "Sering juga ditulis sebagai koefisien binomial (ⁿᵣ). Karena urutan tidak penting, nilainya selalu C(n, r) ≤ P(n, r).",
+          analogy:
+            "Guru meminta 3 siswa dari 10 orang untuk mewakili kelas dalam rapat tanpa pembagian jabatan. Baik yang disebut (Andi, Budi, Citra) maupun (Citra, Andi, Budi), tim yang berangkat tetap sama persis.",
+          misconception:
+            "Lupa membagi dengan r! sehingga satu tim yang sama terhitung berkali-kali. Pahami juga simetrinya: memilih 2 orang untuk ikut sama banyaknya dengan memilih 8 orang untuk tinggal, yaitu C(10, 2) = C(10, 8)."
+        },
+        {
+          id: 5,
+          title: "Ruang Sampel & Kejadian",
+          shortTitle: "Ruang Sampel",
+          category: "dasar",
+          x: 70,
+          y: 448,
+          formulaPreview: "S = {semua hasil}   ·   A ⊆ S",
+          intuition:
+            "Sebelum menghitung seberapa besar kemungkinan sesuatu terjadi, kita wajib memetakan seluruh dunia kemungkinan (ruang sampel S). Kejadian A hanyalah bagian spesifik dari S yang sedang kita amati.",
+          formulaHtml:
+            "<em>S</em> = {semua hasil yang mungkin}<br/><em>A</em> ⊆ <em>S</em> &nbsp;&nbsp;sehingga&nbsp;&nbsp; 0 ≤ <em>n</em>(<em>A</em>) ≤ <em>n</em>(<em>S</em>)",
+          formulaNote: "n(S) adalah banyaknya titik sampel; pada kasus besar, kita memakai pencacahan (Permutasi/Kombinasi) untuk menghitung n(S) dan n(A).",
+          analogy:
+            "Saat memutar playlist berisi 20 lagu secara acak, ruang sampel S adalah semua 20 lagu tersebut. Kejadian A bisa berupa 'terputar lagu pop favoritku', yaitu himpunan lagu-lagu pop di dalam playlist itu.",
+          misconception:
+            "Menganggap semua kejadian otomatis punya peluang sama besar. Contoh klasik: saat melempar dua dadu, hasil jumlah mata dadu bukan berpeluang sama — jumlah 7 memiliki 6 pasangan berbeda, sedangkan jumlah 2 hanya 1 pasangan (1, 1)."
+        },
+        {
+          id: 6,
+          title: "Peluang Kejadian Sederhana",
+          shortTitle: "Peluang Sederhana",
+          category: "dasar",
+          x: 470,
+          y: 448,
+          formulaPreview: "P(A) = n(A) / n(S)   ·   0 ≤ P ≤ 1",
+          intuition:
+            "Peluang adalah rasio yang mengukur seberapa besar 'porsi' kejadian A dibanding seluruh kemungkinan di ruang sampel S. Semakin dekat ke 1 berarti semakin pasti terjadi; semakin dekat ke 0 berarti semakin mustahil.",
+          formulaHtml:
+            "<em>P</em>(<em>A</em>) = <span class='frac'><span class='num'><em>n</em>(<em>A</em>)</span><span class='den'><em>n</em>(<em>S</em>)</span></span>" +
+            "<div style='margin-top:6px'>Batas mutlak: &nbsp; 0 ≤ <em>P</em>(<em>A</em>) ≤ 1</div>",
+          formulaNote: "Berlaku ketika setiap titik sampel di dalam S memiliki kesempatan muncul yang sama (equally likely).",
+          analogy:
+            "Jika di kotak undian kelas terdapat 40 nama siswa dan 10 di antaranya berasal dari kelas XII-A, maka porsi kelas XII-A adalah 10/40 = 1/4 = 25% — itulah peluang terpilihnya siswa XII-A.",
+          misconception:
+            "Menghasilkan nilai peluang di atas 1 (misalnya 1,25) atau bernilai negatif. Jika itu terjadi, hampir pasti pembilang n(A) tidak dihitung menggunakan aturan ruang sampel yang konsisten dengan penyebut n(S)."
+        },
+        {
+          id: 7,
+          title: "Komplemen Kejadian (Aᶜ)",
+          shortTitle: "Komplemen (Aᶜ)",
+          category: "dasar",
+          x: 470,
+          y: 770,
+          formulaPreview: "P(Aᶜ) = 1 − P(A)",
+          intuition:
+            "Kadang jauh lebih mudah menghitung 'gagalnya' suatu kejadian lalu mengurangkannya dari 1. Kejadian A dan bukan-A (Aᶜ) membelah ruang sampel secara sempurna: tanpa celah dan tanpa tumpang tindih.",
+          formulaHtml:
+            "<em>P</em>(<em>A</em><sup>c</sup>) = 1 − <em>P</em>(<em>A</em>)" +
+            "<div style='margin-top:6px'><em>P</em>(<em>A</em>) + <em>P</em>(<em>A</em><sup>c</sup>) = 1</div>",
+          formulaNote: "Sering juga ditulis A' atau Ā. Sangat ampuh untuk pertanyaan yang memuat kata 'minimal satu' atau 'paling sedikit satu'.",
+          analogy:
+            "Untuk mencari peluang 'minimal 1 siswa dalam kelompok 4 orang pernah sakit flu minggu ini', cukup hitung 1 dikurangi peluang 'keempatnya sehat semua' — tidak perlu memecah kasus 1 orang, 2 orang, 3 orang, dan 4 orang.",
+          misconception:
+            "Salah merumuskan lawan kalimat logika. Lawan (komplemen) dari 'semua peserta lulus' bukanlah 'semua peserta gagal', melainkan 'paling sedikit satu peserta tidak lulus'."
+        },
+        {
+          id: 8,
+          title: "Kejadian Saling Lepas vs Tidak Saling Lepas (Aturan Penjumlahan)",
+          shortTitle: "Saling Lepas (+)",
+          category: "hubungan",
+          x: 870,
+          y: 448,
+          formulaPreview: "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+          intuition:
+            "Saat menanyakan peluang 'A ATAU B', kita menggabungkan dua daerah di ruang sampel. Jika keduanya bisa terjadi bersamaan (ada irisan), bagian irisan itu harus dikurangkan sekali agar tidak terhitung ganda.",
+          formulaHtml:
+            "<strong>Umum (tidak saling lepas):</strong><br/><em>P</em>(<em>A</em> ∪ <em>B</em>) = <em>P</em>(<em>A</em>) + <em>P</em>(<em>B</em>) − <em>P</em>(<em>A</em> ∩ <em>B</em>)" +
+            "<div style='margin-top:8px'><strong>Saling lepas</strong> (<em>A</em> ∩ <em>B</em> = ∅):<br/><em>P</em>(<em>A</em> ∪ <em>B</em>) = <em>P</em>(<em>A</em>) + <em>P</em>(<em>B</em>)</div>",
+          formulaNote: "Simbol ∪ dibaca 'atau' (gabungan); simbol ∩ dibaca 'dan sekaligus' (irisan).",
+          analogy:
+            "Dalam satu kelas, siswa bisa ikut ekskul Basket, Musik, atau keduanya sekaligus. Saat menghitung peluang memilih siswa Basket ATAU Musik, siswa yang ikut keduanya harus dikurangi satu kali agar tidak dihitung dobel.",
+          misconception:
+            "Selalu langsung menjumlahkan P(A) + P(B) tanpa mengecek apakah kedua kejadian bisa terjadi bersamaan. Akibatnya peluang gabungan bahkan bisa menembus lebih dari 100%."
+        },
+        {
+          id: 9,
+          title: "Kejadian Saling Bebas vs Tidak Bebas (Aturan Perkalian)",
+          shortTitle: "Saling Bebas (×)",
+          category: "hubungan",
+          x: 870,
+          y: 770,
+          formulaPreview: "P(A ∩ B) = P(A) × P(B)",
+          intuition:
+            "Saat menanyakan peluang 'A DAN B' terjadi bersama atau berurutan, kita mengalikan peluangnya. Bedanya: jika A tidak memengaruhi peluang B, keduanya saling bebas; jika A mengubah sisa pilihan untuk B, keduanya tidak bebas (bergantung).",
+          formulaHtml:
+            "<strong>Saling bebas:</strong><br/><em>P</em>(<em>A</em> ∩ <em>B</em>) = <em>P</em>(<em>A</em>) × <em>P</em>(<em>B</em>)" +
+            "<div style='margin-top:8px'><strong>Tidak bebas (bergantung):</strong><br/><em>P</em>(<em>A</em> ∩ <em>B</em>) = <em>P</em>(<em>A</em>) × <em>P</em>(<em>B</em> | <em>A</em>)</div>",
+          formulaNote: "Biasanya muncul pada pengambilan bola 'dengan pengembalian' (bebas) vs 'tanpa pengembalian' (tidak bebas).",
+          analogy:
+            "Hasil lemparan koin tidak memengaruhi angka dadu (saling bebas). Namun saat guru memanggil 2 siswa maju presentasi tanpa dikembalikan ke daftar, peluang terpilihnya siswa kedua berubah karena jumlah siswa yang tersisa berkurang 1 (tidak bebas).",
+          misconception:
+            "Menyamakan 'saling lepas' dengan 'saling bebas'! Faktanya, dua kejadian saling lepas (yang masing-masing punya peluang > 0) justru sangat bergantung (tidak bebas): begitu A terjadi, B otomatis mustahil terjadi."
+        },
+        {
+          id: 10,
+          title: "Peluang Bersyarat P(A|B)",
+          shortTitle: "Peluang Bersyarat",
+          category: "lanjutan",
+          x: 1270,
+          y: 448,
+          formulaPreview: "P(A|B) = P(A ∩ B) / P(B)",
+          intuition:
+            "Informasi baru mengubah ukuran dunia kita. Saat diberi tahu bahwa B sudah pasti terjadi, kita membuang semua hasil di luar B, sehingga B menjadi 'ruang sampel baru' untuk mengukur seberapa besar peluang A terjadi.",
+          formulaHtml:
+            "<em>P</em>(<em>A</em> | <em>B</em>) = <span class='frac'><span class='num'><em>P</em>(<em>A</em> ∩ <em>B</em>)</span><span class='den'><em>P</em>(<em>B</em>)</span></span> = <span class='frac'><span class='num'><em>n</em>(<em>A</em> ∩ <em>B</em>)</span><span class='den'><em>n</em>(<em>B</em>)</span></span>",
+          formulaNote: "Dibaca: 'peluang kejadian A dengan syarat B telah terjadi', berlaku jika P(B) > 0.",
+          analogy:
+            "Peluang acak seorang siswa membawa payung mungkin kecil di hari biasa. Namun jika diberi informasi baru bahwa hari itu sedang mendung pekat (syarat B), peluangnya langsung melonjak tajam.",
+          misconception:
+            "Menukar posisi syarat dan mengira P(A|B) = P(B|A). Bandingkan: peluang 'halaman basah JIKA sedang hujan' hampir 100%, tetapi peluang 'sedang hujan JIKA halaman basah' jauh lebih kecil karena bisa saja halaman baru disiram."
+        },
+        {
+          id: 11,
+          title: "Frekuensi Harapan",
+          shortTitle: "Frekuensi Harapan",
+          category: "dasar",
+          x: 70,
+          y: 770,
+          formulaPreview: "Fₕ(A) = P(A) × N",
+          intuition:
+            "Frekuensi harapan menerjemahkan peluang yang abstrak (antara 0 sampai 1) menjadi perkiraan 'berapa kali kejadian itu kira-kira muncul' saat percobaan diulang N kali dalam kondisi yang serupa.",
+          formulaHtml:
+            "<em>F</em><sub>h</sub>(<em>A</em>) = <em>P</em>(<em>A</em>) × <em>N</em>",
+          formulaNote: "N menyatakan banyaknya pengulangan percobaan. Hasilnya merupakan nilai ekspektasi rata-rata jangka panjang.",
+          analogy:
+            "Jika tingkat keberhasilan tendangan bebas seorang pemain adalah 0,75 dan ia berlatih 40 kali, maka frekuensi harapan bola masuk adalah 0,75 × 40 = 30 gol — bukan janji mutlak harus tepat 30.",
+          misconception:
+            "Menganggap frekuensi harapan sebagai jaminan pasti dalam jumlah percobaan sedikit (atau jebakan 'gambler’s fallacy': mengira koin yang muncul angka 5 kali berturut-turut menjadi 'wajib' memunculkan gambar pada lemparan ke-6)."
+        },
+        {
+          id: 12,
+          title: "Distribusi / Pemodelan Peluang & Teorema Bayes (Intuisi)",
+          shortTitle: "Distribusi & Bayes",
+          category: "lanjutan",
+          x: 1270,
+          y: 770,
+          formulaPreview: "Σ P(X=xᵢ) = 1   ·   Bayes: Prior → Posterior",
+          intuition:
+            "Distribusi peluang memetakan seluruh nilai yang mungkin beserta peluangnya secara utuh (jumlahnya selalu 1). Teorema Bayes melangkah lebih jauh: ia memberi cara matematis yang adil untuk memperbarui keyakinan awal kita setiap kali ada bukti baru masuk.",
+          formulaHtml:
+            "<strong>Distribusi Peluang Diskrit:</strong><br/>∑ <em>P</em>(<em>X</em> = <em>x</em><sub><em>i</em></sub>) = 1 &nbsp; dengan &nbsp; <em>P</em>(<em>X</em> = <em>x</em><sub><em>i</em></sub>) ≥ 0" +
+            "<div style='margin-top:10px'><strong>Intuisi Teorema Bayes:</strong><br/><em>P</em>(<em>A</em> | <em>B</em>) = <span class='frac'><span class='num'><em>P</em>(<em>B</em> | <em>A</em>) · <em>P</em>(<em>A</em>)</span><span class='den'><em>P</em>(<em>B</em>)</span></span></div>",
+          formulaNote: "P(A) = keyakinan awal (prior), P(B|A) = kecocokan bukti (likelihood), dan P(A|B) = keyakinan setelah melihat bukti (posterior).",
+          analogy:
+            "Filter email spam dan tes medis bekerja dengan logika Bayes. Meski sebuah tes sangat akurat, kita tetap harus menimbang seberapa jarang kejadian aslinya (prior) sebelum langsung panik atau percaya 100% pada satu kali hasil positif.",
+          misconception:
+            "Terjebak 'base rate fallacy'—mengabaikan peluang awal (prior). Jika sebuah penyakit hanya menyerang 1 dari 1.000 orang, meski akurasi alat tes 99%, sebagian besar hasil positif dari skrining massal justru masih bisa berupa positif palsu dari 999 orang yang sehat!"
+        }
+      ];
+
+      /**
+       * DAFTAR GARIS PENGHUBUNG BERARAH (EDGES)
+       * Struktur tiap relasi:
+       * - from  : id simpul asal
+       * - to    : id simpul tujuan
+       * - label : label kecil yang menggambarkan hubungan logis kedua konsep
+       * - curve : (opsional) angka offset lengkungan tegak lurus (px) agar garis
+       *           tidak menabrak simpul lain atau bertumpuk. Default = 0.
+       */
+      const EDGES = [
+        // Jalur Biru: Pondasi & Pencacahan
+        { from: 1, to: 2, label: "mendasari", curve: 0 },
+        { from: 2, to: 3, label: "mempermudah", curve: 0 },
+        { from: 3, to: 4, label: "membagi urutan", curve: 0 },
+        { from: 2, to: 4, label: "prasyarat", curve: -215 },
+
+        // Jembatan Pencacahan -> Peluang Dasar
+        { from: 1, to: 5, label: "menghitung n(S)", curve: 0 },
+        { from: 3, to: 5, label: "jika urut", curve: -36 },
+        { from: 4, to: 5, label: "tanpa urutan", curve: 60 },
+        { from: 5, to: 6, label: "menghasilkan", curve: 0 },
+
+        // Cabang Peluang Dasar
+        { from: 6, to: 7, label: "membagi kasus", curve: 0 },
+        { from: 6, to: 11, label: "× banyak percobaan", curve: -18 },
+
+        // Peluang Dasar -> Hubungan Antar-Kejadian (Oranye)
+        { from: 6, to: 8, label: "memperumum (+)", curve: 0 },
+        { from: 7, to: 8, label: "contoh saling lepas", curve: 0 },
+        { from: 8, to: 9, label: "kontras dengan", curve: 0 },
+        { from: 5, to: 9, label: "ubah ruang sampel", curve: 0 },
+
+        // Hubungan -> Peluang Lanjutan (Ungu)
+        { from: 9, to: 10, label: "mempersempit syarat", curve: 0 },
+        { from: 5, to: 10, label: "mereduksi S → B", curve: -205 },
+        { from: 10, to: 12, label: "diperluas menjadi", curve: 0 },
+        { from: 9, to: 12, label: "mendasari model", curve: 0 }
+      ];
+
+      /* =======================================================================
+         KONSTANTA DIMENSI & PENYIMPANAN LOKAL
+         ======================================================================= */
+      const WORLD_W = 1760;
+      const WORLD_H = 1020;
+      const NODE_W = 274;
+      const MIN_SCALE = 0.35;
+      const MAX_SCALE = 2.0;
+      const NOTES_STORAGE_KEY = "peta_peluang_12_sticky_notes_v1";
+
+      const NOTE_COLORS = ["yellow", "mint", "sky", "peach"];
+
+      /* =======================================================================
+         STATE APLIKASI
+         ======================================================================= */
+      const state = {
+        scale: 1,
+        tx: 0,
+        ty: 0,
+        selectedNodeId: null,
+        activePath: "all",
+        activeCategory: null,
+        hoveredEdgeKey: null,
+        notes: []
+      };
+
+      /* =======================================================================
+         REFERENSI DOM
+         ======================================================================= */
+      const viewport = document.getElementById("viewport");
+      const world = document.getElementById("world");
+      const edgesLayer = document.getElementById("edges-layer");
+      const nodesLayer = document.getElementById("nodes-layer");
+      const notesLayer = document.getElementById("notes-layer");
+      const zoomReadout = document.getElementById("zoom-readout");
+      const legendBar = document.getElementById("legend-bar");
+
+      const pathGuide = document.getElementById("path-guide");
+      const pathGuideLabel = document.getElementById("path-guide-label");
+      const pathSteps = document.getElementById("path-steps");
+      const guidePrev = document.getElementById("guide-prev");
+      const guideNext = document.getElementById("guide-next");
+
+      const drawer = document.getElementById("drawer");
+      const drawerBackdrop = document.getElementById("drawer-backdrop");
+      const drawerSwatch = document.getElementById("drawer-swatch");
+      const drawerKicker = document.getElementById("drawer-kicker");
+      const drawerKickerText = document.getElementById("drawer-kicker-text");
+      const drawerTitle = document.getElementById("drawer-title");
+      const drawerBody = document.getElementById("drawer-body");
+      const drawerClose = document.getElementById("drawer-close");
+      const drawerPrev = document.getElementById("drawer-prev");
+      const drawerNext = document.getElementById("drawer-next");
+      const drawerCounter = document.getElementById("drawer-counter");
+
+      const toastEl = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-msg");
+      const toastAction = document.getElementById("toast-action");
+
+      const nodeMap = new Map(NODES.map((n) => [n.id, n]));
+      const nodeElMap = new Map();
+      const edgeElMap = new Map();
+
+      let toastTimer = null;
+      let lastDeletedNote = null;
+
+      /* =======================================================================
+         UTILITAS
+         ======================================================================= */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function edgeKey(e) {
+        return e.from + "->" + e.to;
+      }
+
+      function showToast(message, actionLabel, onAction) {
+        clearTimeout(toastTimer);
+        toastMsg.textContent = message;
+        if (actionLabel && typeof onAction === "function") {
+          toastAction.hidden = false;
+          toastAction.textContent = actionLabel;
+          toastAction.onclick = function () {
+            onAction();
+            toastEl.classList.remove("show");
+          };
+        } else {
+          toastAction.hidden = true;
+          toastAction.onclick = null;
+        }
+        toastEl.classList.add("show");
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 4200);
+      }
+
+      /* =======================================================================
+         TRANSFORMASI KAMERA (PAN & ZOOM)
+         ======================================================================= */
+      function applyTransform(smooth) {
+        if (smooth) {
+          world.classList.add("smooth-camera");
+        } else {
+          world.classList.remove("smooth-camera");
+        }
+        world.style.transform =
+          "translate3d(" + state.tx.toFixed(2) + "px, " + state.ty.toFixed(2) + "px, 0) scale(" + state.scale.toFixed(4) + ")";
+        zoomReadout.textContent = Math.round(state.scale * 100) + "%";
+      }
+
+      function getVisibleCanvasRect() {
+        const vw = viewport.clientWidth;
+        const vh = viewport.clientHeight;
+        const isDesktopDrawer = drawer.classList.contains("open") && window.innerWidth >= 1024;
+        const drawerOffset = isDesktopDrawer ? drawer.offsetWidth : 0;
+        const topOffset = pathGuide.classList.contains("visible") ? 64 : 0;
+        return {
+          width: Math.max(240, vw - drawerOffset),
+          height: Math.max(240, vh - topOffset),
+          left: 0,
+          top: topOffset
+        };
+      }
+
+      function fitView(smooth) {
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        NODES.forEach(function (n) {
+          const el = nodeElMap.get(n.id);
+          const h = el ? el.offsetHeight : 140;
+          minX = Math.min(minX, n.x);
+          minY = Math.min(minY, n.y);
+          maxX = Math.max(maxX, n.x + NODE_W);
+          maxY = Math.max(maxY, n.y + h);
+        });
+        // Ikut hitung sticky notes jika ada agar tidak hilang saat Reset View
+        state.notes.forEach(function (note) {
+          minX = Math.min(minX, note.x);
+          minY = Math.min(minY, note.y);
+          maxX = Math.max(maxX, note.x + 244);
+          maxY = Math.max(maxY, note.y + 160);
+        });
+
+        const padX = 88;
+        const padY = 86;
+        const boxW = Math.max(400, maxX - minX + padX * 2);
+        const boxH = Math.max(300, maxY - minY + padY * 2);
+        const area = getVisibleCanvasRect();
+
+        const nextScale = Math.max(MIN_SCALE, Math.min(1.12, Math.min(area.width / boxW, area.height / boxH)));
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+
+        state.scale = nextScale;
+        state.tx = area.left + area.width / 2 - cx * nextScale;
+        state.ty = area.top + area.height / 2 - cy * nextScale;
+        applyTransform(Boolean(smooth));
+      }
+
+      function focusNode(nodeId) {
+        const n = nodeMap.get(nodeId);
+        const el = nodeElMap.get(nodeId);
+        if (!n) return;
+        const h = el ? el.offsetHeight : 140;
+        const cx = n.x + NODE_W / 2;
+        const cy = n.y + h / 2;
+        const area = getVisibleCanvasRect();
+
+        // Sedikit zoom masuk bila terlalu kecil agar mudah dibaca dari jauh di kelas
+        if (state.scale < 0.72) {
+          state.scale = 0.82;
+        }
+        state.tx = area.left + area.width / 2 - cx * state.scale;
+        state.ty = area.top + area.height / 2 - cy * state.scale;
+        applyTransform(true);
+      }
+
+      function zoomAt(factor, clientX, clientY) {
+        const rect = viewport.getBoundingClientRect();
+        const px = clientX - rect.left;
+        const py = clientY - rect.top;
+
+        const oldScale = state.scale;
+        const nextScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, oldScale * factor));
+        if (Math.abs(nextScale - oldScale) < 0.0001) return;
+
+        const worldX = (px - state.tx) / oldScale;
+        const worldY = (py - state.ty) / oldScale;
+
+        state.scale = nextScale;
+        state.tx = px - worldX * nextScale;
+        state.ty = py - worldY * nextScale;
+        applyTransform(false);
+      }
+
+      function zoomCenter(factor) {
+        const rect = viewport.getBoundingClientRect();
+        const area = getVisibleCanvasRect();
+        zoomAt(factor, rect.left + area.width / 2, rect.top + area.top + area.height / 2);
+      }
+
+      /* =======================================================================
+         RENDER SIMPUL (NODES)
+         ======================================================================= */
+      function renderNodes() {
+        nodesLayer.innerHTML = "";
+        nodeElMap.clear();
+
+        NODES.forEach(function (node) {
+          const cat = CATEGORIES[node.category] || CATEGORIES.pencacahan;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "node-card cat-" + node.category;
+          btn.style.left = node.x + "px";
+          btn.style.top = node.y + "px";
+          btn.dataset.id = String(node.id);
+          btn.setAttribute("aria-label", node.id + ". " + node.title + " — " + cat.label);
+
+          btn.innerHTML =
+            "<div class='node-top'>" +
+              "<span class='node-meta'>" +
+                "<span class='node-cat-swatch' aria-hidden='true'></span>" +
+                escapeHtml(cat.label) +
+              "</span>" +
+              "<span class='node-num'>" + String(node.id).padStart(2, "0") + "</span>" +
+            "</div>" +
+            "<h3 class='node-title'>" + escapeHtml(node.title) + "</h3>" +
+            "<div class='node-formula-preview'>" + escapeHtml(node.formulaPreview) + "</div>";
+
+          // Klik simpul membuka detail tanpa memicu konflik saat drag kanvas
+          let downX = 0, downY = 0;
+          btn.addEventListener("pointerdown", function (ev) {
+            downX = ev.clientX;
+            downY = ev.clientY;
+            ev.stopPropagation();
+          });
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            if (Math.hypot(ev.clientX - downX, ev.clientY - downY) > 10 && ev.detail > 0) {
+              return;
+            }
+            selectNode(node.id, true);
+          });
+
+          nodesLayer.appendChild(btn);
+          nodeElMap.set(node.id, btn);
+        });
+      }
+
+      /* =======================================================================
+         PERHITUNGAN TITIK POTONG GARIS PADA BATAS KARTU & RENDER SVG EDGES
+         ======================================================================= */
+      function getNodeRect(id) {
+        const node = nodeMap.get(id);
+        const el = nodeElMap.get(id);
+        const w = el ? el.offsetWidth : NODE_W;
+        const h = el ? el.offsetHeight : 140;
+        return {
+          x: node.x,
+          y: node.y,
+          w: w,
+          h: h,
+          cx: node.x + w / 2,
+          cy: node.y + h / 2
+        };
+      }
+
+      function intersectRect(rect, targetX, targetY, padding) {
+        const dx = targetX - rect.cx;
+        const dy = targetY - rect.cy;
+        const hw = rect.w / 2 + (padding || 0);
+        const hh = rect.h / 2 + (padding || 0);
+
+        if (dx === 0 && dy === 0) {
+          return { x: rect.cx, y: rect.cy };
+        }
+        const tx = dx !== 0 ? hw / Math.abs(dx) : Infinity;
+        const ty = dy !== 0 ? hh / Math.abs(dy) : Infinity;
+        const t = Math.min(tx, ty);
+        return {
+          x: rect.cx + dx * t,
+          y: rect.cy + dy * t
+        };
+      }
+
+      function createSvgEl(tag, attrs) {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.keys(attrs || {}).forEach(function (k) {
+          el.setAttribute(k, attrs[k]);
+        });
+        return el;
+      }
+
+      function renderEdges() {
+        // Pertahankan <defs>, hapus elemen grup garis sebelumnya
+        const oldGroups = edgesLayer.querySelectorAll(".edge-group");
+        oldGroups.forEach(function (g) { g.remove(); });
+        edgeElMap.clear();
+
+        EDGES.forEach(function (edge) {
+          const r1 = getNodeRect(edge.from);
+          const r2 = getNodeRect(edge.to);
+          const dx = r2.cx - r1.cx;
+          const dy = r2.cy - r1.cy;
+          const dist = Math.hypot(dx, dy) || 1;
+          const nx = -dy / dist;
+          const ny = dx / dist;
+          const curve = edge.curve || 0;
+
+          // Titik kontrol kuadratik Bezier
+          const mx = (r1.cx + r2.cx) / 2 + nx * curve;
+          const my = (r1.cy + r2.cy) / 2 + ny * curve;
+
+          // Ujung garis mengarah menuju titik kontrol agar sudut panah alami
+          const start = intersectRect(r1, mx, my, 2);
+          const end = intersectRect(r2, mx, my, 6);
+
+          const d = "M " + start.x.toFixed(1) + " " + start.y.toFixed(1) +
+                    " Q " + mx.toFixed(1) + " " + my.toFixed(1) +
+                    " " + end.x.toFixed(1) + " " + end.y.toFixed(1);
+
+          // Titik tengah sejati kurva kuadratik pada t = 0.5
+          const lx = 0.25 * start.x + 0.5 * mx + 0.25 * end.x;
+          const ly = 0.25 * start.y + 0.5 * my + 0.25 * end.y;
+
+          const key = edgeKey(edge);
+          const g = createSvgEl("g", { class: "edge-group", "data-key": key });
+
+          const hit = createSvgEl("path", { class: "edge-hit", d: d });
+          const path = createSvgEl("path", {
+            class: "edge-path",
+            d: d,
+            "marker-end": "url(#arrow-default)"
+          });
+          const flow = createSvgEl("path", { class: "edge-flow", d: d });
+
+          // Label kecil pada garis
+          const labelW = Math.max(66, edge.label.length * 6.5 + 16);
+          const labelH = 22;
+          const labelBg = createSvgEl("rect", {
+            class: "edge-label-bg",
+            x: (lx - labelW / 2).toFixed(1),
+            y: (ly - labelH / 2).toFixed(1),
+            width: labelW.toFixed(1),
+            height: labelH,
+            rx: 6
+          });
+          const labelText = createSvgEl("text", {
+            class: "edge-label-text",
+            x: lx.toFixed(1),
+            y: ly.toFixed(1)
+          });
+          labelText.textContent = edge.label;
+
+          g.appendChild(hit);
+          g.appendChild(path);
+          g.appendChild(flow);
+          g.appendChild(labelBg);
+          g.appendChild(labelText);
+
+          // Interaksi hover pada garis relasi
+          g.addEventListener("mouseenter", function () {
+            state.hoveredEdgeKey = key;
+            updateHighlights();
+          });
+          g.addEventListener("mouseleave", function () {
+            state.hoveredEdgeKey = null;
+            updateHighlights();
+          });
+
+          edgesLayer.appendChild(g);
+          edgeElMap.set(key, { group: g, path: path, flow: flow, bg: labelBg, edge: edge });
+        });
+      }
+
+      /* =======================================================================
+         LEGENDA KATEGORI (INTERAKTIF — BISA KLIK UNTUK MENYOROT KATEGORI)
+         ======================================================================= */
+      function renderLegend() {
+        legendBar.innerHTML = "";
+        Object.keys(CATEGORIES).forEach(function (catKey) {
+          const cat = CATEGORIES[catKey];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "legend-item";
+          btn.dataset.cat = catKey;
+          btn.title = "Sorot kategori: " + cat.label;
+          btn.innerHTML =
+            "<span class='legend-swatch' style='background:" + cat.color + "' aria-hidden='true'></span>" +
+            "<span>" + escapeHtml(cat.label) + "</span>";
+          btn.addEventListener("click", function () {
+            if (state.activeCategory === catKey) {
+              state.activeCategory = null;
+            } else {
+              state.activeCategory = catKey;
+              if (state.activePath !== "all") {
+                setActivePath("all", false);
+              }
+            }
+            updateHighlights();
+          });
+          legendBar.appendChild(btn);
+        });
+      }
+
+      /* =======================================================================
+         LOGIKA PENYOROTAN (JEJAK BENANG MERAH / KATEGORI / SIMPUL AKTIF)
+         ======================================================================= */
+      function getPathEdgeKeys(pathKey) {
+        const path = GUIDED_PATHS[pathKey];
+        const set = new Set();
+        if (!path || !path.sequence || path.sequence.length < 2) return set;
+        for (let i = 0; i < path.sequence.length - 1; i++) {
+          set.add(path.sequence[i] + "->" + path.sequence[i + 1]);
+        }
+        return set;
+      }
+
+      function updateHighlights() {
+        const activePathObj = GUIDED_PATHS[state.activePath];
+        const isPathMode = state.activePath !== "all";
+        const pathNodeSet = new Set(isPathMode ? activePathObj.sequence : []);
+        const pathEdgeSet = isPathMode ? getPathEdgeKeys(state.activePath) : new Set();
+
+        const isCatMode = Boolean(state.activeCategory);
+        const hoveredEdge = state.hoveredEdgeKey ? edgeElMap.get(state.hoveredEdgeKey) : null;
+
+        // Perbarui status tombol legenda
+        legendBar.querySelectorAll(".legend-item").forEach(function (el) {
+          el.classList.toggle("active", el.dataset.cat === state.activeCategory);
+        });
+
+        // Perbarui simpul
+        NODES.forEach(function (node) {
+          const el = nodeElMap.get(node.id);
+          if (!el) return;
+          const isSelected = state.selectedNodeId === node.id;
+          const isNeighborOfHover =
+            hoveredEdge && (hoveredEdge.edge.from === node.id || hoveredEdge.edge.to === node.id);
+
+          let dimmed = false;
+          let pathActive = false;
+
+          if (isPathMode) {
+            if (pathNodeSet.has(node.id)) {
+              pathActive = true;
+            } else {
+              dimmed = true;
+            }
+          } else if (isCatMode) {
+            if (node.category !== state.activeCategory) {
+              dimmed = true;
+            }
+          }
+
+          if (isSelected || isNeighborOfHover) {
+            dimmed = false;
+          }
+
+          el.classList.toggle("is-selected", isSelected);
+          el.classList.toggle("is-path-active", pathActive && !isSelected);
+          el.classList.toggle("is-dimmed", dimmed);
+        });
+
+        // Perbarui garis
+        edgeElMap.forEach(function (item, key) {
+          const e = item.edge;
+          let highlighted = false;
+          let dimmed = false;
+          let strokeColor = "#94a3b8";
+          let markerId = "arrow-default";
+
+          if (isPathMode) {
+            if (pathEdgeSet.has(key)) {
+              highlighted = true;
+              strokeColor = activePathObj.color;
+              const fromNode = nodeMap.get(e.from);
+              if (state.activePath === "pencacahan") markerId = "arrow-pencacahan";
+              else if (state.activePath === "gabungan") markerId = "arrow-hubungan";
+              else if (state.activePath === "informasi") markerId = "arrow-lanjutan";
+              else markerId = CATEGORIES[fromNode.category].marker;
+            } else {
+              dimmed = true;
+            }
+          } else if (isCatMode) {
+            const nFrom = nodeMap.get(e.from);
+            const nTo = nodeMap.get(e.to);
+            if (nFrom.category === state.activeCategory && nTo.category === state.activeCategory) {
+              highlighted = true;
+              strokeColor = CATEGORIES[state.activeCategory].color;
+              markerId = CATEGORIES[state.activeCategory].marker;
+            } else if (nFrom.category === state.activeCategory || nTo.category === state.activeCategory) {
+              strokeColor = "#64748b";
+            } else {
+              dimmed = true;
+            }
+          } else if (state.selectedNodeId !== null) {
+            if (e.from === state.selectedNodeId || e.to === state.selectedNodeId) {
+              highlighted = true;
+              const activeNode = nodeMap.get(state.selectedNodeId);
+              strokeColor = CATEGORIES[activeNode.category].color;
+              markerId = CATEGORIES[activeNode.category].marker;
+            } else {
+              dimmed = true;
+            }
+          }
+
+          if (state.hoveredEdgeKey === key) {
+            highlighted = true;
+            dimmed = false;
+            strokeColor = "#0f172a";
+            markerId = "arrow-active";
+          }
+
+          item.group.classList.toggle("is-highlighted", highlighted);
+          item.group.classList.toggle("is-dimmed", dimmed);
+          item.path.style.stroke = strokeColor;
+          item.path.setAttribute("marker-end", "url(#" + markerId + ")");
+          item.flow.style.stroke = strokeColor;
+          item.bg.style.stroke = highlighted ? strokeColor : "#dce3ec";
+        });
+
+        renderPathGuide();
+      }
+
+      /* =======================================================================
+         MODE "JEJAK BENANG MERAH" (GUIDED PATH)
+         ======================================================================= */
+      function setActivePath(pathKey, autoFocusFirst) {
+        if (!GUIDED_PATHS[pathKey]) return;
+        state.activePath = pathKey;
+        if (pathKey !== "all") {
+          state.activeCategory = null;
+        }
+
+        document.querySelectorAll(".path-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.path === pathKey);
+        });
+
+        updateHighlights();
+
+        const path = GUIDED_PATHS[pathKey];
+        if (pathKey !== "all" && autoFocusFirst && path.sequence.length > 0) {
+          fitView(true);
+        }
+      }
+
+      function renderPathGuide() {
+        const pathKey = state.activePath;
+        if (pathKey === "all") {
+          pathGuide.classList.remove("visible");
+          return;
+        }
+        const path = GUIDED_PATHS[pathKey];
+        // Sinkronkan tema warna pita langkah dengan jalur aktif
+        const guideThemes = {
+          pencacahan: { accent: "#2563eb", lip: "#1e3a8a", bg: "#eff6ff", border: "#93c5fd" },
+          gabungan:   { accent: "#ea580c", lip: "#7c2d12", bg: "#fff7ed", border: "#fdba74" },
+          informasi:  { accent: "#7c3aed", lip: "#4c1d95", bg: "#f5f3ff", border: "#c4b5fd" }
+        };
+        const gt = guideThemes[pathKey] || guideThemes.pencacahan;
+        pathGuide.style.setProperty("--g-accent", gt.accent);
+        pathGuide.style.setProperty("--g-lip", gt.lip);
+        pathGuide.style.setProperty("--g-bg", gt.bg);
+        pathGuide.style.setProperty("--g-border", gt.border);
+
+        pathGuideLabel.textContent = path.name;
+        pathSteps.innerHTML = "";
+
+        const curIdx = path.sequence.indexOf(state.selectedNodeId);
+
+        path.sequence.forEach(function (nodeId, idx) {
+          const n = nodeMap.get(nodeId);
+          if (!n) return;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "step-btn" + (idx === curIdx ? " current" : "");
+          btn.textContent = nodeId + ". " + n.shortTitle;
+          btn.addEventListener("click", function () {
+            selectNode(nodeId, true);
+          });
+          pathSteps.appendChild(btn);
+
+          if (idx < path.sequence.length - 1) {
+            const sep = document.createElement("span");
+            sep.className = "step-arrow";
+            sep.setAttribute("aria-hidden", "true");
+            sep.textContent = "→";
+            pathSteps.appendChild(sep);
+          }
+        });
+
+        guidePrev.disabled = curIdx <= 0;
+        guideNext.disabled = curIdx === path.sequence.length - 1;
+        pathGuide.classList.add("visible");
+      }
+
+      function stepInActiveList(delta) {
+        const path = GUIDED_PATHS[state.activePath];
+        const list =
+          state.activePath !== "all" && path.sequence.length > 0
+            ? path.sequence
+            : NODES.map(function (n) { return n.id; });
+        const curIdx = list.indexOf(state.selectedNodeId);
+        let nextIdx;
+        if (curIdx === -1) {
+          nextIdx = delta >= 0 ? 0 : list.length - 1;
+        } else {
+          nextIdx = Math.max(0, Math.min(list.length - 1, curIdx + delta));
+        }
+        selectNode(list[nextIdx], true);
+      }
+
+      /* =======================================================================
+         PANEL SAMPING DETAIL KONSEP (SIDE DRAWER)
+         ======================================================================= */
+      function selectNode(nodeId, shouldFocus) {
+        const node = nodeMap.get(nodeId);
+        if (!node) return;
+        state.selectedNodeId = nodeId;
+
+        const cat = CATEGORIES[node.category] || CATEGORIES.pencacahan;
+        const drawerThemes = {
+          pencacahan: { top: "#3b82f6", bg: "#eff6ff", border: "#93c5fd", lip: "#1e3a8a" },
+          dasar:      { top: "#10b981", bg: "#ecfdf5", border: "#6ee7b7", lip: "#064e3b" },
+          hubungan:   { top: "#f97316", bg: "#fff7ed", border: "#fdba74", lip: "#7c2d12" },
+          lanjutan:   { top: "#8b5cf6", bg: "#f5f3ff", border: "#c4b5fd", lip: "#4c1d95" }
+        };
+        const dt = drawerThemes[node.category] || drawerThemes.pencacahan;
+        drawer.style.setProperty("--d-accent", cat.color);
+        drawer.style.setProperty("--d-badge-top", dt.top);
+        drawer.style.setProperty("--d-bg", dt.bg);
+        drawer.style.setProperty("--d-border", dt.border);
+        drawer.style.setProperty("--d-lip", dt.lip);
+        drawerKicker.style.setProperty("--d-accent", cat.color);
+        drawerSwatch.style.background = cat.color;
+        drawerKickerText.textContent = "Konsep " + String(node.id).padStart(2, "0") + " · " + cat.label;
+        drawerTitle.textContent = node.title;
+
+        // Kumpulkan jembatan konsep (masuk & keluar)
+        const incoming = EDGES.filter(function (e) { return e.to === node.id; });
+        const outgoing = EDGES.filter(function (e) { return e.from === node.id; });
+
+        let bridgesHtml = "";
+        if (incoming.length > 0) {
+          bridgesHtml += "<p class='bridges-subtitle'>Dari konsep sebelumnya (prasyarat / dasar):</p>";
+          incoming.forEach(function (e) {
+            const src = nodeMap.get(e.from);
+            if (!src) return;
+            bridgesHtml +=
+              "<button type='button' class='bridge-btn cat-" + src.category + "' data-jump='" + src.id + "'>" +
+                "<span class='bridge-left'>" +
+                  "<span class='bridge-rel'><span class='bridge-dot' aria-hidden='true'></span>← " + escapeHtml(e.label) + "</span>" +
+                  "<span class='bridge-name'>" + src.id + ". " + escapeHtml(src.title) + "</span>" +
+                "</span>" +
+                "<span class='bridge-arrow' aria-hidden='true'>›</span>" +
+              "</button>";
+          });
+        }
+        if (outgoing.length > 0) {
+          bridgesHtml += "<p class='bridges-subtitle' style='margin-top:10px'>Menuju konsep berikutnya (lanjutan / kaitan):</p>";
+          outgoing.forEach(function (e) {
+            const dst = nodeMap.get(e.to);
+            if (!dst) return;
+            bridgesHtml +=
+              "<button type='button' class='bridge-btn cat-" + dst.category + "' data-jump='" + dst.id + "'>" +
+                "<span class='bridge-left'>" +
+                  "<span class='bridge-rel'><span class='bridge-dot' aria-hidden='true'></span>" + escapeHtml(e.label) + " →</span>" +
+                  "<span class='bridge-name'>" + dst.id + ". " + escapeHtml(dst.title) + "</span>" +
+                "</span>" +
+                "<span class='bridge-arrow' aria-hidden='true'>›</span>" +
+              "</button>";
+          });
+        }
+
+        drawerBody.innerHTML =
+          "<section class='d-section'>" +
+            "<h3 class='d-label'>Intuisi Utama</h3>" +
+            "<p class='d-prose'>" + escapeHtml(node.intuition) + "</p>" +
+          "</section>" +
+
+          "<section class='d-section'>" +
+            "<h3 class='d-label'>Notasi &amp; Rumus Inti</h3>" +
+            "<div class='formula-box'>" +
+              node.formulaHtml +
+              "<div class='formula-note'>" + escapeHtml(node.formulaNote) + "</div>" +
+            "</div>" +
+          "</section>" +
+
+          "<section class='d-section'>" +
+            "<h3 class='d-label'>Analogi Nyata</h3>" +
+            "<p class='d-prose'>" + escapeHtml(node.analogy) + "</p>" +
+          "</section>" +
+
+          "<section class='misconception-box'>" +
+            "<div class='misconception-title'>" +
+              "<span aria-hidden='true'>▲</span>" +
+              "<span>Miskonsepsi yang Sering Terjadi</span>" +
+            "</div>" +
+            "<p>" + escapeHtml(node.misconception) + "</p>" +
+          "</section>" +
+
+          "<section class='d-section'>" +
+            "<h3 class='d-label'>Jembatan Konsep</h3>" +
+            "<div class='bridges-group'>" + bridgesHtml + "</div>" +
+          "</section>";
+
+        // Aktifkan tombol lompat antar-konsep di dalam panel
+        drawerBody.querySelectorAll(".bridge-btn").forEach(function (b) {
+          b.addEventListener("click", function () {
+            selectNode(Number(b.dataset.jump), true);
+          });
+        });
+
+        // Perbarui penghitung & tombol sebelumnya/berikutnya di footer panel
+        const list =
+          state.activePath !== "all"
+            ? GUIDED_PATHS[state.activePath].sequence
+            : NODES.map(function (n) { return n.id; });
+        const idx = list.indexOf(nodeId);
+        drawerCounter.textContent = idx !== -1 ? (idx + 1) + " / " + list.length : String(nodeId);
+        drawerPrev.disabled = idx <= 0;
+        drawerNext.disabled = idx === -1 || idx >= list.length - 1;
+
+        drawer.classList.add("open");
+        drawerBackdrop.classList.add("open");
+        document.body.classList.add("drawer-open");
+        drawerBody.scrollTop = 0;
+
+        updateHighlights();
+        if (shouldFocus) {
+          focusNode(nodeId);
+        }
+      }
+
+      function closeDrawer() {
+        state.selectedNodeId = null;
+        drawer.classList.remove("open");
+        drawerBackdrop.classList.remove("open");
+        document.body.classList.remove("drawer-open");
+        updateHighlights();
+      }
+
+      /* =======================================================================
+         FITUR "CATATAN KELAS TERSEMAT" (STICKY NOTES + LOCALSTORAGE)
+         ======================================================================= */
+      function loadNotes() {
+        try {
+          const raw = localStorage.getItem(NOTES_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveNotes() {
+        try {
+          localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(state.notes));
+        } catch (err) {
+          // Abaikan jika penyimpanan browser penuh / diblokir
+        }
+      }
+
+      function formatTimeShort(ts) {
+        try {
+          const d = new Date(ts);
+          const hh = String(d.getHours()).padStart(2, "0");
+          const mm = String(d.getMinutes()).padStart(2, "0");
+          return hh + ":" + mm;
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function createNoteAtCenter() {
+        const area = getVisibleCanvasRect();
+        const centerScreenX = area.left + area.width / 2;
+        const centerScreenY = area.top + area.height / 2;
+        // Tambahkan sedikit acak agar catatan baru tidak menumpuk persis
+        const jitterX = (state.notes.length % 5 - 2) * 24;
+        const jitterY = (state.notes.length % 3 - 1) * 24;
+
+        const wx = (centerScreenX - state.tx) / state.scale - 122 + jitterX;
+        const wy = (centerScreenY - state.ty) / state.scale - 78 + jitterY;
+
+        const note = {
+          id: "note_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          x: Math.round(wx),
+          y: Math.round(wy),
+          text: "",
+          color: NOTE_COLORS[state.notes.length % NOTE_COLORS.length],
+          createdAt: Date.now()
+        };
+
+        state.notes.push(note);
+        saveNotes();
+        const el = renderSingleNote(note);
+        const ta = el.querySelector(".note-textarea");
+        if (ta) {
+          setTimeout(function () { ta.focus(); }, 30);
+        }
+        showToast("Catatan kelas ditambahkan & tersimpan otomatis.");
+      }
+
+      function renderSingleNote(note) {
+        const card = document.createElement("div");
+        card.className = "sticky-note sticky-" + (note.color || "yellow");
+        card.style.left = note.x + "px";
+        card.style.top = note.y + "px";
+        card.dataset.noteId = note.id;
+
+        const colorsHtml = NOTE_COLORS.map(function (c) {
+          return "<button type='button' class='note-color-dot' data-c='" + c + "' aria-label='Warna " + c + "' title='Ganti warna'></button>";
+        }).join("");
+
+        card.innerHTML =
+          "<div class='note-header' title='Geser untuk memindahkan catatan'>" +
+            "<div class='note-header-left'><span>Catatan Kelas</span></div>" +
+            "<div class='note-colors'>" + colorsHtml + "</div>" +
+            "<button type='button' class='note-delete' aria-label='Hapus catatan' title='Hapus catatan'>×</button>" +
+          "</div>" +
+          "<div class='note-body'>" +
+            "<textarea class='note-textarea' placeholder='Tulis temuan diskusi kelas, pertanyaan siswa, atau contoh baru…' aria-label='Isi catatan kelas'></textarea>" +
+            "<div class='note-foot'>" +
+              "<span>Geser header untuk pindah</span>" +
+              "<span>" + formatTimeShort(note.createdAt || Date.now()) + "</span>" +
+            "</div>" +
+          "</div>";
+
+        const textarea = card.querySelector(".note-textarea");
+        textarea.value = note.text || "";
+        textarea.addEventListener("pointerdown", function (ev) {
+          ev.stopPropagation();
+        });
+        textarea.addEventListener("input", function () {
+          note.text = textarea.value;
+          saveNotes();
+        });
+
+        // Ganti warna catatan
+        card.querySelectorAll(".note-color-dot").forEach(function (dot) {
+          dot.addEventListener("pointerdown", function (ev) {
+            ev.stopPropagation();
+          });
+          dot.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            const newColor = dot.dataset.c;
+            NOTE_COLORS.forEach(function (c) { card.classList.remove("sticky-" + c); });
+            card.classList.add("sticky-" + newColor);
+            note.color = newColor;
+            saveNotes();
+          });
+        });
+
+        // Hapus catatan dengan opsi Undo
+        const delBtn = card.querySelector(".note-delete");
+        delBtn.addEventListener("pointerdown", function (ev) {
+          ev.stopPropagation();
+        });
+        delBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          const idx = state.notes.findIndex(function (item) { return item.id === note.id; });
+          if (idx !== -1) {
+            lastDeletedNote = { note: Object.assign({}, note), index: idx };
+            state.notes.splice(idx, 1);
+            saveNotes();
+            card.remove();
+            showToast("Catatan dihapus.", "Urungkan", function () {
+              if (!lastDeletedNote) return;
+              state.notes.splice(lastDeletedNote.index, 0, lastDeletedNote.note);
+              saveNotes();
+              renderAllNotes();
+              lastDeletedNote = null;
+            });
+          }
+        });
+
+        // Drag & Drop presisi di koordinat dunia (responsif terhadap zoom)
+        const header = card.querySelector(".note-header");
+        let dragging = false;
+        let dragStartX = 0, dragStartY = 0;
+        let origX = 0, origY = 0;
+
+        header.addEventListener("pointerdown", function (ev) {
+          if (ev.target.closest("button")) return;
+          ev.stopPropagation();
+          dragging = true;
+          dragStartX = ev.clientX;
+          dragStartY = ev.clientY;
+          origX = note.x;
+          origY = note.y;
+          card.classList.add("is-dragging");
+          header.setPointerCapture(ev.pointerId);
+        });
+
+        header.addEventListener("pointermove", function (ev) {
+          if (!dragging) return;
+          ev.stopPropagation();
+          const dx = (ev.clientX - dragStartX) / state.scale;
+          const dy = (ev.clientY - dragStartY) / state.scale;
+          note.x = Math.round(origX + dx);
+          note.y = Math.round(origY + dy);
+          card.style.left = note.x + "px";
+          card.style.top = note.y + "px";
+        });
+
+        function stopDrag(ev) {
+          if (!dragging) return;
+          dragging = false;
+          card.classList.remove("is-dragging");
+          if (ev && header.hasPointerCapture(ev.pointerId)) {
+            header.releasePointerCapture(ev.pointerId);
+          }
+          saveNotes();
+        }
+
+        header.addEventListener("pointerup", stopDrag);
+        header.addEventListener("pointercancel", stopDrag);
+
+        notesLayer.appendChild(card);
+        return card;
+      }
+
+      function renderAllNotes() {
+        notesLayer.innerHTML = "";
+        state.notes.forEach(renderSingleNote);
+      }
+
+      /* =======================================================================
+         INTERAKSI PAN (MOUSE / SENTUHAN) & PINCH-TO-ZOOM (LAYAR PAPAN INTERAKTIF)
+         ======================================================================= */
+      const activePointers = new Map();
+      let panStart = null;
+      let pinchStart = null;
+      let panMoved = false;
+
+      viewport.addEventListener("pointerdown", function (ev) {
+        // Jangan mulai pan jika klik di atas simpul atau catatan
+        if (ev.target.closest(".node-card") || ev.target.closest(".sticky-note")) {
+          return;
+        }
+        activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        viewport.setPointerCapture(ev.pointerId);
+        panMoved = false;
+
+        if (activePointers.size === 1) {
+          panStart = { x: ev.clientX, y: ev.clientY, tx: state.tx, ty: state.ty };
+          pinchStart = null;
+          viewport.classList.add("is-panning");
+        } else if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+          const midX = (pts[0].x + pts[1].x) / 2;
+          const midY = (pts[0].y + pts[1].y) / 2;
+          const rect = viewport.getBoundingClientRect();
+          pinchStart = {
+            dist: dist,
+            scale: state.scale,
+            worldX: (midX - rect.left - state.tx) / state.scale,
+            worldY: (midY - rect.top - state.ty) / state.scale
+          };
+          panStart = null;
+        }
+      });
+
+      viewport.addEventListener("pointermove", function (ev) {
+        if (!activePointers.has(ev.pointerId)) return;
+        activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+        if (activePointers.size === 2 && pinchStart) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+          const midX = (pts[0].x + pts[1].x) / 2;
+          const midY = (pts[0].y + pts[1].y) / 2;
+          const rect = viewport.getBoundingClientRect();
+
+          const nextScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, pinchStart.scale * (dist / pinchStart.dist)));
+          state.scale = nextScale;
+          state.tx = midX - rect.left - pinchStart.worldX * nextScale;
+          state.ty = midY - rect.top - pinchStart.worldY * nextScale;
+          panMoved = true;
+          applyTransform(false);
+        } else if (activePointers.size === 1 && panStart) {
+          const dx = ev.clientX - panStart.x;
+          const dy = ev.clientY - panStart.y;
+          if (Math.hypot(dx, dy) > 4) {
+            panMoved = true;
+          }
+          state.tx = panStart.tx + dx;
+          state.ty = panStart.ty + dy;
+          applyTransform(false);
+        }
+      });
+
+      function onPointerEnd(ev) {
+        if (!activePointers.has(ev.pointerId)) return;
+        const wasSingleClick = activePointers.size === 1 && !panMoved;
+        activePointers.delete(ev.pointerId);
+
+        if (viewport.hasPointerCapture(ev.pointerId)) {
+          viewport.releasePointerCapture(ev.pointerId);
+        }
+
+        if (activePointers.size === 0) {
+          panStart = null;
+          pinchStart = null;
+          viewport.classList.remove("is-panning");
+          // Ketuk area kosong kanvas menutup panel samping
+          if (wasSingleClick && state.selectedNodeId !== null && !ev.target.closest(".node-card")) {
+            closeDrawer();
+          }
+        } else if (activePointers.size === 1) {
+          const remaining = Array.from(activePointers.values())[0];
+          panStart = { x: remaining.x, y: remaining.y, tx: state.tx, ty: state.ty };
+          pinchStart = null;
+        }
+      }
+
+      viewport.addEventListener("pointerup", onPointerEnd);
+      viewport.addEventListener("pointercancel", onPointerEnd);
+
+      // Scroll mouse untuk zoom halus berpusat pada kursor
+      viewport.addEventListener("wheel", function (ev) {
+        ev.preventDefault();
+        const factor = ev.deltaY < 0 ? 1.12 : 1 / 1.12;
+        zoomAt(factor, ev.clientX, ev.clientY);
+      }, { passive: false });
+
+      /* =======================================================================
+         PENGHUBUNG EVENT TOMBOL & SHORTCUT KEYBOARD
+         ======================================================================= */
+      document.querySelectorAll(".path-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setActivePath(btn.dataset.path, true);
+        });
+      });
+
+      document.getElementById("btn-add-note").addEventListener("click", createNoteAtCenter);
+      document.getElementById("btn-zoom-in").addEventListener("click", function () { zoomCenter(1.18); });
+      document.getElementById("btn-zoom-out").addEventListener("click", function () { zoomCenter(1 / 1.18); });
+      document.getElementById("btn-reset-view").addEventListener("click", function () { fitView(true); });
+
+      drawerClose.addEventListener("click", closeDrawer);
+      drawerBackdrop.addEventListener("click", closeDrawer);
+      drawerPrev.addEventListener("click", function () { stepInActiveList(-1); });
+      drawerNext.addEventListener("click", function () { stepInActiveList(1); });
+
+      guidePrev.addEventListener("click", function () { stepInActiveList(-1); });
+      guideNext.addEventListener("click", function () { stepInActiveList(1); });
+
+      // Pintasan papan ketik untuk guru yang memakai laptop / kliker
+      window.addEventListener("keydown", function (ev) {
+        const tag = ev.target && ev.target.tagName;
+        if (tag === "TEXTAREA" || tag === "INPUT") {
+          if (ev.key === "Escape") ev.target.blur();
+          return;
+        }
+        if (ev.key === "Escape") {
+          closeDrawer();
+        } else if (ev.key === "+" || ev.key === "=") {
+          zoomCenter(1.15);
+        } else if (ev.key === "-") {
+          zoomCenter(1 / 1.15);
+        } else if (ev.key === "0") {
+          fitView(true);
+        } else if (ev.key === "ArrowRight" && state.selectedNodeId !== null) {
+          stepInActiveList(1);
+        } else if (ev.key === "ArrowLeft" && state.selectedNodeId !== null) {
+          stepInActiveList(-1);
+        }
+      });
+
+      // Penyesuaian ulang bila jendela browser berubah ukuran / orientasi layar
+      let resizeTimer = null;
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          renderEdges();
+          updateHighlights();
+        }, 120);
+      });
+
+      /* =======================================================================
+         INISIALISASI AWAL
+         ======================================================================= */
+      function init() {
+        renderNodes();
+        renderLegend();
+        state.notes = loadNotes();
+        renderAllNotes();
+
+        // Tunggu 1 frame agar offsetHeight simpul akurat sebelum menggambar SVG garis
+        requestAnimationFrame(function () {
+          renderEdges();
+          updateHighlights();
+          fitView(false);
+        });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
